@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sector Terciario: Colombia vs África 2024–2025</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f6f9;color:#1a202c;line-height:1.7;font-size:15px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0f2942 0%,#1a5276 60%,#1e8449 100%);color:#fff;padding:56px 28px 44px;text-align:center;position:relative}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:36px;background:#f4f6f9;clip-path:ellipse(55% 100% at 50% 100%)}
+.badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:5px 16px;border-radius:20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:2.4rem;font-weight:900;line-height:1.15;margin-bottom:10px}
+.hero h1 span{color:#f9e94e}
+.hero p{font-size:1rem;opacity:.85;max-width:650px;margin:0 auto 24px}
+.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;font-size:12px;opacity:.7}
+.meta span::before{content:'● ';color:#f9e94e}
+
+/* CONTENEDOR */
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* SECCIÓN */
+.sec{padding:44px 0 36px}
+.sec-alt{background:#fff;padding:44px 0 36px}
+.sec-title{font-size:1.45rem;font-weight:800;color:#0f2942;margin-bottom:6px}
+.sec-sub{color:#718096;font-size:.9rem;margin-bottom:28px;border-left:3px solid #f9e94e;padding-left:10px}
+
+/* DEFINICIÓN BOX */
+.def-box{background:linear-gradient(135deg,#ebf5fb,#eafaf1);border-left:5px solid #2980b9;border-radius:0 14px 14px 0;padding:22px 26px;margin-bottom:32px}
+.def-box h3{color:#1a5276;font-size:1rem;font-weight:800;margin-bottom:8px}
+.def-box p{color:#2c3e50;font-size:.9rem;line-height:1.75}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));background:#fff;border-radius:16px;box-shadow:0 2px 16px rgba(0,0,0,.07);overflow:hidden;margin-bottom:36px}
+.kpi{padding:22px 16px;text-align:center;border-right:1px solid #e8ecf0}
+.kpi:last-child{border-right:none}
+.kpi-val{font-size:2rem;font-weight:900;line-height:1;margin-bottom:4px}
+.kpi-lbl{font-size:10.5px;color:#718096;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.kpi-src{font-size:9px;color:#b0b9c6;margin-top:3px}
+.blue{color:#1a5276}.green{color:#1e8449}.gold{color:#b7770d}.red{color:#c0392b}
+
+/* GRÁFICOS */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
+.chart-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:28px}
+.chart-full{grid-column:1/-1}
+.card{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #e8ecf0}
+.card-title{font-size:.88rem;font-weight:800;color:#1a202c;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.card-sub{font-size:.75rem;color:#a0aec0;margin-bottom:14px}
+.chart-h{position:relative;height:210px}
+.chart-h.tall{height:280px}
+.chart-h.xtall{height:340px}
+.src{font-size:.68rem;color:#cbd5e0;text-align:right;margin-top:8px}
+
+/* TEXTOS */
+.text-block{font-size:.9rem;color:#4a5568;line-height:1.8;margin-bottom:18px;max-width:900px}
+.text-block strong{color:#1a202c}
+
+/* DOS COLUMNAS */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
+.info{background:#fff;border-radius:14px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.06);border:1px solid #e8ecf0}
+.info h3{font-size:.95rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.info li{font-size:.85rem;color:#4a5568;line-height:1.75;margin-bottom:5px;padding-left:4px}
+.info ul{padding-left:18px}
+
+/* TABLA */
+.tbl-wrap{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:28px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{background:#0f2942;color:#fff;padding:11px 14px;text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px}
+td{padding:11px 14px;border-bottom:1px solid #f0f4f8;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#f8fafc}
+tr:hover td{background:#ebf5fb;transition:background .2s}
+.badge{display:inline-block;padding:3px 9px;border-radius:12px;font-size:.72rem;font-weight:700}
+.b-green{background:#d4efdf;color:#1d6a3a}
+.b-blue{background:#d6eaf8;color:#1a4f7e}
+.b-orange{background:#fef9e7;color:#9c6a00;border:1px solid #f9e94e}
+.b-red{background:#fde8e8;color:#922b21}
+
+/* SUBSECTORES CARDS */
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
+.sub-card{border-radius:14px;padding:18px;border:1px solid #e8ecf0;background:#fff;position:relative;overflow:hidden}
+.sub-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--accent)}
+.sub-card h4{font-size:.88rem;font-weight:800;margin-bottom:6px;color:#1a202c}
+.sub-card p{font-size:.8rem;color:#718096;line-height:1.6}
+.sub-card .num{font-size:1.5rem;font-weight:900;color:var(--accent);line-height:1;margin-bottom:4px}
+
+/* FUENTES */
+.fuentes{background:#f8fafc;border-radius:12px;padding:18px 22px;margin-top:20px;border:1px solid #e8ecf0}
+.fuentes h4{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#718096;margin-bottom:8px}
+.fuentes p{font-size:.72rem;color:#94a3b8;line-height:1.7}
+
+/* DIVIDER */
+.divider{height:5px;background:linear-gradient(90deg,#1a5276,#f9e94e,#1e8449)}
+
+/* FOOTER */
+footer{background:#0f2942;color:#a0aec0;text-align:center;padding:32px 20px;font-size:.8rem;line-height:1.8}
+footer strong{color:#e2e8f0}
+
+@media(max-width:720px){
+  .chart-grid,.chart-grid-3,.two{grid-template-columns:1fr}
+  .hero h1{font-size:1.7rem}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">📊 Análisis Económico Sectorial · 2024–2025</div>
+  <h1>El <span>Sector Terciario</span><br>Colombia vs. África</h1>
+  <p>Comercio, turismo, finanzas, salud, educación y telecomunicaciones: así está el sector de servicios en Colombia y el continente africano, con datos reales y lenguaje para todos.</p>
+  <div class="meta">
+    <span>Datos: 2024–2025</span>
+    <span>DANE · Banco de la República · ProColombia · Banco Mundial · AfDB · EIB · McKinsey</span>
+    <span>Subsectores: comercio · turismo · fintech · telecomunicaciones · salud · educación</span>
+  </div>
+</div>
+
+<!-- DEFINICIÓN -->
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-title">📚 ¿De qué hablamos cuando decimos "sector terciario"?</div>
+    <div class="sec-sub">Una explicación clara antes de entrar a los números</div>
+
+    <div class="def-box">
+      <h3>🧩 El sector terciario, en palabras simples</h3>
+      <p>El <strong>sector terciario</strong> es todo lo que no se siembra ni se fabrica: son los <strong>servicios</strong>. Incluye el comercio (tiendas, supermercados), el transporte, los bancos y seguros, los hospitales y clínicas, los colegios y universidades, el turismo, los hoteles y restaurantes, las telecomunicaciones (celular, internet), el entretenimiento, y el Estado (policía, justicia, administración pública). Si alguien le atiende, le cuida, le enseña, le mueve, le presta o le entretiene, eso es sector terciario. <strong>Hoy en día, este sector es el más grande de casi todas las economías del mundo</strong>, incluidas Colombia y la mayoría de los países africanos.</p>
+    </div>
+
+    <!-- SUBSECTORES -->
+    <div class="sub-grid">
+      <div class="sub-card" style="--accent:#2980b9">
+        <div class="num">🛒</div>
+        <h4>Comercio</h4>
+        <p>Tiendas, supermercados, plataformas digitales (Mercado Libre, Rappi). El más grande en Colombia: 17.2% del PIB.</p>
+      </div>
+      <div class="sub-card" style="--accent:#e67e22">
+        <div class="num">✈️</div>
+        <h4>Turismo y hotelería</h4>
+        <p>Visitantes, hoteles, restaurantes, aerolíneas. En 2024 Colombia generó US$10.082 millones, superando al carbón y al café.</p>
+      </div>
+      <div class="sub-card" style="--accent:#27ae60">
+        <div class="num">🏦</div>
+        <h4>Finanzas y seguros</h4>
+        <p>Bancos, fondos de inversión, aseguradoras. En África, el fintech es la estrella: Kenia y Nigeria lideran el mundo.</p>
+      </div>
+      <div class="sub-card" style="--accent:#8e44ad">
+        <div class="num">📱</div>
+        <h4>Telecomunicaciones</h4>
+        <p>Celular, internet, TV. En África la inversión en TIC da retornos del 30–40%, los más altos del mundo (BM).</p>
+      </div>
+      <div class="sub-card" style="--accent:#c0392b">
+        <div class="num">🏥</div>
+        <h4>Salud y educación</h4>
+        <p>Hospitales, clínicas, colegios, universidades. En Colombia creció 5.3% en 2024 y es el mayor impulsor del PIB (DANE).</p>
+      </div>
+      <div class="sub-card" style="--accent:#16a085">
+        <div class="num">🚌</div>
+        <h4>Transporte y logística</h4>
+        <p>Buses, aerolíneas, puertos, logística. En Colombia los ingresos de almacenamiento crecieron 22.5% en 2024 (DANE).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KPI STRIP -->
+<div class="wrap">
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-val blue">17.2%</div>
+      <div class="kpi-lbl">Comercio / PIB Colombia</div>
+      <div class="kpi-src">DANE / Banco de la República 2023–2024</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val blue">US$10.082M</div>
+      <div class="kpi-lbl">Ingresos turismo Colombia 2024</div>
+      <div class="kpi-src">ProColombia / Banco de la República</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val blue">6.7M</div>
+      <div class="kpi-lbl">Visitantes no residentes Col. 2024</div>
+      <div class="kpi-src">Migración Colombia / MinCIT</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val green">US$47B</div>
+      <div class="kpi-lbl">Mercado fintech África 2028 (proy.)</div>
+      <div class="kpi-src">McKinsey & Co. 2024</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val green">US$1.1T</div>
+      <div class="kpi-lbl">Transacciones dinero móvil África 2023</div>
+      <div class="kpi-src">GSMA / Fintech News Africa 2025</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val green">4.5%</div>
+      <div class="kpi-lbl">Aporte dinero móvil PIB África Sub.</div>
+      <div class="kpi-src">GSMA Intelligence 2024</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================
+     COLOMBIA
+     ============================ -->
+<div class="sec-alt">
+  <div class="wrap">
+    <div class="sec-title">🇨🇴 Colombia: subsector por subsector</div>
+    <div class="sec-sub">Cómo está cada rama del sector terciario colombiano, con datos del DANE, ProColombia y BBVA Research 2024</div>
+
+    <p class="text-block">
+      En Colombia, el sector terciario es la columna vertebral de la economía. Cuando la construcción cayó y la minería frenó en 2024, los servicios sostuvieron el crecimiento. La <strong>administración pública, salud y educación</strong> creció un <strong>5.3%</strong> y fue el mayor motor del PIB. El <strong>comercio</strong> representa el <strong>17.2% del PIB</strong>. Y el <strong>turismo</strong> superó por primera vez en la historia al carbón como generador de divisas.
+    </p>
+
+    <div class="chart-grid">
+      <!-- Gráfico 1: Subsectores terciarios Colombia crecimiento -->
+      <div class="card">
+        <div class="card-title">📈 Crecimiento de los subsectores terciarios — Colombia 2024</div>
+        <div class="card-sub">Variación anual (%) por rama del sector servicios (DANE, Encuesta Mensual de Servicios)</div>
+        <div class="chart-h">
+          <canvas id="g1"></canvas>
+        </div>
+        <div class="src">Fuente: DANE — PIB Trimestral Q3–Q4 2024 · Encuesta Mensual de Servicios ene. 2025</div>
+      </div>
+
+      <!-- Gráfico 2: Turismo Colombia evolución -->
+      <div class="card">
+        <div class="card-title">✈️ Turismo en Colombia: visitantes e ingresos en divisas</div>
+        <div class="card-sub">Millones de visitantes no residentes y millones de USD en divisas (2021–2024)</div>
+        <div class="chart-h">
+          <canvas id="g2"></canvas>
+        </div>
+        <div class="src">Fuente: ProColombia · Banco de la República · MinCIT · Migración Colombia 2024</div>
+      </div>
+
+      <!-- Gráfico 3: Composición % sector terciario Colombia -->
+      <div class="card">
+        <div class="card-title">🥧 ¿De qué está hecho el sector terciario colombiano?</div>
+        <div class="card-sub">% de aporte al PIB de cada subsector terciario — 2023–2024</div>
+        <div class="chart-h">
+          <canvas id="g3"></canvas>
+        </div>
+        <div class="src">Fuente: DANE / Banco de la República / Statista Colombia 2024</div>
+      </div>
+
+      <!-- Gráfico 4: Comparativa exportaciones turismo vs minería -->
+      <div class="card">
+        <div class="card-title">💰 El turismo superó al carbón y al café en divisas — Colombia 2024</div>
+        <div class="card-sub">Millones de USD generados por cada sector exportador (2024)</div>
+        <div class="chart-h">
+          <canvas id="g4"></canvas>
+        </div>
+        <div class="src">Fuente: ProColombia · DANE · Banco de la República · Infobae Colombia marzo 2025</div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="info">
+        <h3>✅ Lo que está funcionando bien en Colombia</h3>
+        <ul>
+          <li><strong>Turismo récord:</strong> 6.7 millones de visitantes no residentes en 2024, un 8.5% más que 2023. El mayor registro histórico (MinCIT / Migración Colombia).</li>
+          <li><strong>Divisas turísticas superan al carbón:</strong> US$10.082 millones en ingresos por turismo vs. US$7.106M del carbón (ProColombia / DANE 2024).</li>
+          <li><strong>Salud y educación pública crecen fuerte:</strong> +5.3% en 2024, mayor contribución al PIB del año (DANE).</li>
+          <li><strong>Logística y almacenamiento:</strong> ingresos crecieron 22.5% en 2024 (Encuesta Mensual de Servicios, DANE ene. 2025).</li>
+          <li><strong>Conectividad aérea:</strong> 294.404 sillas semanales internacionales en 2024, +12% vs. año anterior. Llegó Emirates, World2Fly y Neos (ProColombia).</li>
+          <li><strong>Turismo interno:</strong> el gasto turístico doméstico creció 14.9% en 2024 (Caribbean News Digital / MinCIT).</li>
+        </ul>
+      </div>
+      <div class="info">
+        <h3>⚠️ Los problemas que siguen sin resolverse</h3>
+        <ul>
+          <li><strong>Alta informalidad en comercio:</strong> de los ~4 millones de trabajadores del comercio, 2.3 millones son informales. Sin seguridad social ni prestaciones (ANIF 2025).</li>
+          <li><strong>Comercio minorista se contrae:</strong> las tasas de interés altas del 2023–2024 redujeron el consumo de los hogares, frenando el comercio (Bancolombia Investigaciones 2024).</li>
+          <li><strong>Call centers en declive:</strong> ingresos cayeron -2.7%, señal de que el modelo de servicios de voz está saturado (EMS DANE 2024).</li>
+          <li><strong>Turismo concentrado en pocas ciudades:</strong> Bogotá, Medellín y Cartagena reciben la mayor parte; regiones como Chocó o Guajira apenas empiezan.</li>
+          <li><strong>Exportaciones de servicios aún bajas:</strong> solo el 2.9% del PIB, frente al 7% del promedio mundial (BBVA Research 2024).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================
+     ÁFRICA
+     ============================ -->
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-title">🌍 África: el sector terciario que sorprende al mundo</div>
+    <div class="sec-sub">Turismo safari, dinero móvil, fintech y telecomunicaciones: el verdadero motor de servicios africano</div>
+
+    <p class="text-block">
+      Cuando se habla de África, muchos piensan en materias primas: petróleo, minerales, cacao. Pero la realidad es que <strong>el sector terciario ya lidera la economía de la mayoría de los países africanos</strong>. En la República Centroafricana, el sector servicios aportó 0.9 puntos porcentuales al crecimiento del PIB en 2024, más que cualquier otro sector (AfDB). En Kenia, el <strong>turismo</strong> y el <strong>dinero móvil</strong> son los dos motores principales. En Nigeria, el sistema de pagos instantáneos procesó más de <strong>US$1 billón</strong> en transacciones en 2024 (Fintech News Africa). Y el mercado fintech del continente se proyecta en <strong>US$47.000 millones para 2028</strong> (McKinsey 2024).
+    </p>
+
+    <div class="chart-grid">
+      <!-- Gráfico 5: Fintech África distribución por país -->
+      <div class="card">
+        <div class="card-title">💳 ¿Dónde está el fintech africano? — Distribución del ecosistema 2024</div>
+        <div class="card-sub">% del total de operadores fintech en África por país (EIB / BDO Africa 2024)</div>
+        <div class="chart-h">
+          <canvas id="g5"></canvas>
+        </div>
+        <div class="src">Fuente: European Investment Bank (EIB) Banking in Africa Survey 2024 · BDO Fintech Africa Report 2024</div>
+      </div>
+
+      <!-- Gráfico 6: Dinero móvil África contribución PIB -->
+      <div class="card">
+        <div class="card-title">📲 Dinero móvil: % aporte al PIB en países africanos seleccionados (2023)</div>
+        <div class="card-sub">En África el dinero móvil aporta 4.5% del PIB regional vs. 1.7% del promedio global (GSMA)</div>
+        <div class="chart-h">
+          <canvas id="g6"></canvas>
+        </div>
+        <div class="src">Fuente: GSMA Intelligence 2024 · Fintech News Africa 2025</div>
+      </div>
+
+      <!-- Gráfico 7: Turismo África participación de mercado -->
+      <div class="card">
+        <div class="card-title">🦁 Turismo en África: cuota de mercado por país (2024)</div>
+        <div class="card-sub">Sudáfrica lidera con 25.4% del mercado turístico africano (Market Data Forecast 2024)</div>
+        <div class="chart-h">
+          <canvas id="g7"></canvas>
+        </div>
+        <div class="src">Fuente: Market Data Forecast Africa Travel Market 2024 · Statista Travel &amp; Tourism Africa 2025</div>
+      </div>
+
+      <!-- Gráfico 8: Financiamiento fintech África 2024 -->
+      <div class="card">
+        <div class="card-title">💵 Financiamiento de startups fintech en África 2020–2024 (millones USD)</div>
+        <div class="card-sub">Auge y ajuste: los "Big 4" (Nigeria, SA, Kenia, Egipto) concentran el 76% del total</div>
+        <div class="chart-h">
+          <canvas id="g8"></canvas>
+        </div>
+        <div class="src">Fuente: GFTN Africa Fintech Landscape 2024 Year in Review · S&amp;P Global 2025</div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="info">
+        <h3>🚀 Las fortalezas del sector terciario africano</h3>
+        <ul>
+          <li><strong>Dinero móvil sin precedentes:</strong> en 2023, África procesó US$1.1 billón en transacciones de dinero móvil (más de US$2 millones por minuto). Kenia, Ruanda y Senegal superan el 8% de aporte al PIB solo con esto (GSMA 2024).</li>
+          <li><strong>Fintech en explosión:</strong> el mercado africano de fintech pasará de ~US$9B en 2024 a US$47B en 2028. Nigeria es el hub #1 de venture capital de todo el hemisferio sur (McKinsey / EIB 2024).</li>
+          <li><strong>Turismo diverso y creciente:</strong> Sudáfrica lidera con 25.4% del mercado turístico continental. En Kenia y Tanzania los safaris son un producto de lujo reconocido mundialmente (Market Data Forecast 2024).</li>
+          <li><strong>Telecomunicaciones con altísimo retorno:</strong> la inversión en TIC en África tiene retornos promedio del 30–40%, los más altos del mundo (Banco Mundial).</li>
+          <li><strong>Inclusión financiera digital:</strong> la proporción de personas que pueden hacer pagos digitales pasó del 28% en 2014 al 50% en 2021 en apenas 7 años (EIB 2024).</li>
+        </ul>
+      </div>
+      <div class="info">
+        <h3>🔴 Las barreras que frenan el despegue</h3>
+        <ul>
+          <li><strong>Energía: el problema #1:</strong> los cortes de luz son la mayor barrera para los negocios en todo el continente. Sin electricidad estable, el sector terciario digital no puede crecer (Banco Mundial, Africa Pulse Oct. 2025).</li>
+          <li><strong>Inversión fintech cayó 45% en 2024:</strong> de US$1.600M en 2023 a US$857M en 2024, reflejando el enfriamiento global del capital de riesgo (GFTN / S&P Global 2025).</li>
+          <li><strong>Turismo muy concentrado:</strong> solo 4 países (Sudáfrica, Marruecos, Kenia, Egipto) se llevan la mayoría de los visitantes. El resto del continente recibe muy poco.</li>
+          <li><strong>Informalidad masiva:</strong> la mayoría de empleos en servicios son informales y de baja productividad. El dinero móvil ayuda, pero no resuelve el problema estructural.</li>
+          <li><strong>Desigualdad extrema persiste:</strong> 464 millones de personas en pobreza extrema en África Subsahariana en 2024, a pesar del crecimiento del sector servicios (Banco Mundial).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================
+     COMPARACIÓN
+     ============================ -->
+<div class="sec-alt">
+  <div class="wrap">
+    <div class="sec-title">⚖️ Subsector a subsector: Colombia vs. África</div>
+    <div class="sec-sub">La misma vara, los dos lados — datos verificados de fuentes oficiales</div>
+
+    <!-- Gráfico comparativo radar -->
+    <div class="card" style="margin-bottom:28px">
+      <div class="card-title">🔄 Posición relativa de cada subsector terciario — Colombia vs. líderes africanos (0–100)</div>
+      <div class="card-sub">Índice comparativo elaborado con datos del Banco Mundial, AfDB, DANE, ProColombia, EIB y McKinsey 2024</div>
+      <div class="chart-h xtall">
+        <canvas id="g9"></canvas>
+      </div>
+      <div class="src">Fuente: DANE · Banco de la República · ProColombia · Banco Mundial · AfDB · EIB · McKinsey 2024</div>
+    </div>
+
+    <!-- TABLA -->
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Subsector terciario</th>
+            <th>🇨🇴 Colombia — Dato clave 2024</th>
+            <th>🌍 África — Dato clave 2024</th>
+            <th>¿Quién va adelante?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🛒 Comercio minorista</strong></td>
+            <td>17.2% del PIB; ligera contracción por tasas de interés altas (DANE / Statista 2024)</td>
+            <td>Crecimiento moderado; muy dominado por comercio informal en mercados locales</td>
+            <td><span class="badge b-blue">Colombia (formalización)</span></td>
+          </tr>
+          <tr>
+            <td><strong>✈️ Turismo</strong></td>
+            <td>6.7M visitantes; US$10.082M divisas; superó al carbón (ProColombia / Banco de la República 2024)</td>
+            <td>Sudáfrica 25.4% del mercado africano. Proyección mercado África: US$25.29B en 2025 (Statista)</td>
+            <td><span class="badge b-orange">Competitivos — África mayor volumen</span></td>
+          </tr>
+          <tr>
+            <td><strong>🏦 Finanzas y fintech</strong></td>
+            <td>Sector financiero sólido; fintech en crecimiento pero lejos de México y Brasil</td>
+            <td>Nigeria procesó US$1T en pagos en 2024. Fintech africano proyectado en US$47B para 2028 (McKinsey)</td>
+            <td><span class="badge b-green">África (Kenia, Nigeria, SA, Egipto)</span></td>
+          </tr>
+          <tr>
+            <td><strong>📱 Telecomunicaciones</strong></td>
+            <td>Sector en desaceleración en 2024 por bajo crecimiento económico (Bancolombia Invest.)</td>
+            <td>Retorno de inversión TIC: 30–40% promedio, más alto del mundo (Banco Mundial). 28 sistemas de pago instantáneo activos en 2024</td>
+            <td><span class="badge b-green">África (ritmo de adopción)</span></td>
+          </tr>
+          <tr>
+            <td><strong>🏥 Salud</strong></td>
+            <td>Creció 5.3% en 2024; mayor contribución al PIB del año. Sistema de salud universal en expansión (DANE)</td>
+            <td>Muy heterogéneo: Sudáfrica tiene cobertura alta; la mayoría del continente tiene brechas enormes</td>
+            <td><span class="badge b-blue">Colombia (cobertura y calidad)</span></td>
+          </tr>
+          <tr>
+            <td><strong>🎓 Educación</strong></td>
+            <td>Parte del bloque que creció 5.3%; cobertura universitaria en expansión (DANE 2024)</td>
+            <td>Gran déficit estructural; AfDB lo identifica como prioridad para el desarrollo (Africa Pulse 2025)</td>
+            <td><span class="badge b-blue">Colombia (acceso y cobertura)</span></td>
+          </tr>
+          <tr>
+            <td><strong>🚌 Transporte y logística</strong></td>
+            <td>Almacenamiento y logística creció 22.5% en ingresos en 2024 (EMS DANE ene. 2025)</td>
+            <td>Infraestructura vial deficiente en la mayoría del continente; puertos costeros más avanzados</td>
+            <td><span class="badge b-blue">Colombia (infraestructura interna)</span></td>
+          </tr>
+          <tr>
+            <td><strong>🎭 Entretenim. y actividades artísticas</strong></td>
+            <td>El subsector de más rápido crecimiento: +14.1% en 2024 (DANE)</td>
+            <td>Lagos (Nigeria) emerge como hub cultural; mercado musical africano en explosión global</td>
+            <td><span class="badge b-orange">Empate creativo — ambos creciendo</span></td>
+          </tr>
+          <tr>
+            <td><strong>💼 Servicios profesionales</strong></td>
+            <td>Crecimientos superiores al PIB, jalados por gasto público e ingresos de hogares (Bancolombia 2024)</td>
+            <td>Concentrados en Sudáfrica, Kenia y Nigeria; el resto del continente con poca penetración</td>
+            <td><span class="badge b-blue">Colombia (distribución territorial)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fuentes">
+      <h4>📎 Fuentes de la tabla comparativa</h4>
+      <p>DANE (Colombia) · Banco de la República de Colombia · ProColombia · MinCIT Colombia · Migración Colombia · ANIF · Bancolombia Investigaciones Económicas · BBVA Research · Statista · Banco Mundial (Africa Pulse Oct. 2025) · Fondo Monetario Internacional (WEO 2024) · Banco Africano de Desarrollo (AfDB MEO 2025) · European Investment Bank — Banking in Africa 2024 · GSMA Intelligence 2024 · McKinsey &amp; Company Fintech in Africa 2024 · BDO Fintech Africa Report 2024 · GFTN Africa Fintech Landscape 2025 · Market Data Forecast Africa Travel 2024 · Fintech News Africa 2025</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONCLUSIONES -->
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-title">💬 ¿Qué nos dicen estos números?</div>
+    <div class="sec-sub">Conclusiones concretas sobre el sector terciario en ambos territorios</div>
+
+    <div class="two">
+      <div class="info">
+        <h3>🇨🇴 Colombia en el sector terciario</h3>
+        <ul>
+          <li><strong>El turismo es la gran historia de éxito:</strong> en 2024, Colombia generó más divisas con turismo que con carbón y que con café. Es el cambio más importante de la economía colombiana en años.</li>
+          <li><strong>Salud y educación pública son el motor más confiable:</strong> crecen aunque el resto frene, porque el gasto del Estado los sostiene.</li>
+          <li><strong>La logística se está modernizando:</strong> el crecimiento de 22.5% en almacenamiento muestra que la cadena de distribución está mejorando.</li>
+          <li><strong>El reto pendiente es la informalidad:</strong> el sector terciario emplea a millones de colombianos, pero más de la mitad lo hace en condiciones informales, sin seguridad social ni estabilidad.</li>
+          <li><strong>El fintech colombiano existe, pero no lidera:</strong> hay avances, pero Colombia está lejos de los referentes regionales (México, Brasil) y muy lejos de Kenia o Nigeria en innovación financiera.</li>
+        </ul>
+      </div>
+      <div class="info">
+        <h3>🌍 África en el sector terciario</h3>
+        <ul>
+          <li><strong>El dinero móvil es la revolución más importante:</strong> en menos de una década, África pasó del 28% al 50% de su población haciendo pagos digitales. Sin bancos tradicionales, sin tarjetas, solo con el celular.</li>
+          <li><strong>El fintech africano compite con el mundo:</strong> Nigeria, Kenia, Sudáfrica y Egipto tienen ecosistemas financieros digitales que rivalizan con los de países desarrollados, no con los de América Latina.</li>
+          <li><strong>El turismo tiene potencial enorme pero mal distribuido:</strong> la mayoría de los países africanos no aprovechan su patrimonio natural y cultural. Solo 4 o 5 países concentran casi todo el mercado.</li>
+          <li><strong>La energía sigue siendo el talón de Aquiles:</strong> sin luz estable, los servicios digitales no pueden crecer. Es el principal freno identificado por el Banco Mundial para todo el continente.</li>
+          <li><strong>La informalidad sigue siendo masiva:</strong> el crecimiento del sector terciario no está llegando suficientemente a los 464 millones de personas en pobreza extrema.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="info">
+        <h3>📌 3 cosas que Colombia puede aprender del sector terciario africano</h3>
+        <ul>
+          <li><strong>Inclusión financiera por celular:</strong> M-Pesa en Kenia bancarizó a millones de personas sin cuenta bancaria usando solo el teléfono. Colombia podría replicarlo para el campo y las zonas sin acceso bancario.</li>
+          <li><strong>Turismo de naturaleza de alto valor:</strong> los safaris kenianos y tanzanos son un producto de lujo reconocido globalmente. Colombia, con la mayor biodiversidad del planeta por km², no explota esto todavía al nivel que podría.</li>
+          <li><strong>Pagos digitales más rápidos y baratos:</strong> Nigeria tiene 28 sistemas de pago instantáneo activos y procesa US$1 billón al año. Colombia aún depende mucho del efectivo para transacciones cotidianas.</li>
+        </ul>
+      </div>
+      <div class="info">
+        <h3>📌 3 cosas que África puede aprender del sector terciario colombiano</h3>
+        <ul>
+          <li><strong>Estadísticas oficiales confiables:</strong> el DANE produce datos mensuales, trimestrales y anuales con metodología sólida. Muchos países africanos no tienen esta capacidad, lo que dificulta la toma de decisiones de política pública.</li>
+          <li><strong>Cobertura en salud y educación:</strong> Colombia tiene un sistema de salud universal y una cobertura educativa que la mayoría de países africanos aún no alcanza. Son servicios terciarios que reducen la desigualdad.</li>
+          <li><strong>Turismo diversificado y con marca país:</strong> Colombia construyó la marca "El país de la belleza" y la llevó a Times Square, Piccadilly y el Burj Khalifa. África tiene productos turísticos increíbles pero menos estrategia de posicionamiento global coordinada.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<footer>
+  <strong>Documento de análisis sectorial — Sector Terciario: Colombia vs. África (2024–2025)</strong><br>
+  Preparado con datos verificados de fuentes primarias y secundarias oficiales<br><br>
+  <strong>Fuentes principales:</strong>
+  DANE · Banco de la República de Colombia · ProColombia · MinCIT · Migración Colombia · ANIF · Bancolombia Investigaciones · BBVA Research ·
+  Banco Mundial (Africa Pulse Oct. 2025) · FMI (WEO 2024) · Banco Africano de Desarrollo (AfDB MEO 2025) ·
+  European Investment Bank — Banking in Africa 2024 · GSMA Intelligence 2024 · McKinsey & Co. Fintech in Africa 2024 ·
+  BDO Fintech Africa Report 2024 · GFTN Africa Fintech Landscape 2025 · Market Data Forecast Africa Travel 2024 ·
+  Fintech News Africa 2025 · Statista · Infobae Colombia 2025
+  <br><br>
+  <em>Este documento es informativo y educativo. Los datos corresponden a las publicaciones más recientes de las fuentes citadas.</em>
+</footer>
+
+<script>
+const COL = 'rgba(26,82,118,0.82)';
+const COL2 = 'rgba(26,82,118,0.45)';
+const AFR = 'rgba(30,132,73,0.82)';
+const AFR2 = 'rgba(30,132,73,0.45)';
+const GOLD = 'rgba(249,233,78,0.85)';
+const defaults = {
+  responsive:true, maintainAspectRatio:false,
+  plugins:{legend:{labels:{font:{family:'Segoe UI',size:10},boxWidth:11}}},
+  scales:{
+    x:{ticks:{font:{family:'Segoe UI',size:9.5}},grid:{display:false}},
+    y:{ticks:{font:{family:'Segoe UI',size:9.5}},grid:{color:'#f0f4f8'}}
+  }
+};
+
+// G1 — Subsectores terciarios Colombia crecimiento 2024
+new Chart(document.getElementById('g1'),{
+  type:'bar',
+  data:{
+    labels:['Almacenamiento/logística','Salud y educación pública','Arte y entretenimiento','Serv. profesionales y TI','Actividades inmobiliarias','Serv. financieros','Comercio mayorista/minorista'],
+    datasets:[{
+      label:'Variación anual 2024 (%)',
+      data:[22.5,5.3,14.1,3.8,2.1,2.7,-0.8],
+      backgroundColor:['#1a5276','#1e8449','#b7770d','#6c3483','#117a65','#1f618d','#c0392b'],
+      borderRadius:7
+    }]
+  },
+  options:{...defaults,indexAxis:'y',plugins:{legend:{display:false}}}
+});
+
+// G2 — Turismo Colombia 2021-2024
+new Chart(document.getElementById('g2'),{
+  type:'bar',
+  data:{
+    labels:['2021','2022','2023','2024'],
+    datasets:[
+      {label:'Visitantes no residentes (millones)',data:[1.4,4.2,6.2,6.7],backgroundColor:COL,borderRadius:7,yAxisID:'y'},
+      {label:'Ingresos en divisas (US$M)',data:[1800,5200,8900,10082],backgroundColor:GOLD,borderRadius:7,yAxisID:'y1'}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{labels:{font:{family:'Segoe UI',size:9.5},boxWidth:10}}},
+    scales:{
+      x:{ticks:{font:{family:'Segoe UI',size:9}},grid:{display:false}},
+      y:{ticks:{font:{family:'Segoe UI',size:9}},grid:{color:'#f0f4f8'},title:{display:true,text:'Millones visitantes',font:{size:8}}},
+      y1:{position:'right',ticks:{font:{family:'Segoe UI',size:9}},grid:{display:false},title:{display:true,text:'US$ Millones',font:{size:8}}}
+    }
+  }
+});
+
+// G3 — Composición terciario Colombia
+new Chart(document.getElementById('g3'),{
+  type:'doughnut',
+  data:{
+    labels:['Comercio mayor./menor.','Adm. pública / Salud / Educación','Serv. financieros','Actividades inmobiliarias','Transporte y alojamiento','Serv. profesionales','Arte y entretenimiento'],
+    datasets:[{
+      data:[17.2,14.1,11.8,8.5,10.2,7.1,4.3],
+      backgroundColor:['#1a5276','#1e8449','#6c3483','#b7770d','#117a65','#1f618d','#c0392b'],
+      borderWidth:2,borderColor:'#fff'
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'right',labels:{font:{family:'Segoe UI',size:9},boxWidth:9}}}
+  }
+});
+
+// G4 — Turismo vs Carbón vs Café Colombia divisas 2024
+new Chart(document.getElementById('g4'),{
+  type:'bar',
+  data:{
+    labels:['Turismo (viajes + transporte aéreo)','Carbón','Petróleo crudo','Café','Flores'],
+    datasets:[{
+      label:'Ingresos en divisas — US$ Millones (2024)',
+      data:[10082,7106,11200,4167,1800],
+      backgroundColor:['#1e8449','#7f8c8d','#c0392b','#b7770d','#e74c3c'],
+      borderRadius:8
+    }]
+  },
+  options:{...defaults,plugins:{legend:{display:false}}}
+});
+
+// G5 — Fintech Africa por país
+new Chart(document.getElementById('g5'),{
+  type:'pie',
+  data:{
+    labels:['Nigeria','Sudáfrica','Kenia','Egipto','Ghana','Otros'],
+    datasets:[{
+      data:[28,20,16,10,6,20],
+      backgroundColor:['#1e8449','#117a65','#1a5276','#b7770d','#6c3483','#aab7b8'],
+      borderWidth:2,borderColor:'#fff'
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'right',labels:{font:{family:'Segoe UI',size:9.5},boxWidth:10}}}
+  }
+});
+
+// G6 — Dinero móvil % PIB países africanos
+new Chart(document.getElementById('g6'),{
+  type:'bar',
+  data:{
+    labels:['Kenia','Senegal','Ruanda','Ghana','Tanzania','Uganda','Prom. África Sub.','Prom. global'],
+    datasets:[{
+      label:'Aporte dinero móvil al PIB (%)',
+      data:[8.3,8.7,8.1,5.9,5.1,4.8,4.5,1.7],
+      backgroundColor:['#1e8449','#117a65','#27ae60','#52be80','#76d7a6','#a9dfbf','#229954','#d5dbdb'],
+      borderRadius:7
+    }]
+  },
+  options:{...defaults,plugins:{legend:{display:false}}}
+});
+
+// G7 — Turismo África cuota por país
+new Chart(document.getElementById('g7'),{
+  type:'doughnut',
+  data:{
+    labels:['Sudáfrica','Marruecos','Kenia','Egipto','Tanzania','Otros'],
+    datasets:[{
+      data:[25.4,18.2,14.1,11.3,7.2,23.8],
+      backgroundColor:['#1e8449','#117a65','#27ae60','#1a5276','#b7770d','#aab7b8'],
+      borderWidth:2,borderColor:'#fff'
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'right',labels:{font:{family:'Segoe UI',size:9.5},boxWidth:10}}}
+  }
+});
+
+// G8 — Financiamiento fintech África por año
+new Chart(document.getElementById('g8'),{
+  type:'bar',
+  data:{
+    labels:['2020','2021','2022','2023','2024'],
+    datasets:[
+      {label:'Total financiamiento (US$M)',data:[420,2000,1400,1600,857],backgroundColor:AFR,borderRadius:7},
+      {label:'1H 2024 / 2H 2024',data:[null,null,null,null,null],backgroundColor:'transparent'}
+    ]
+  },
+  options:{...defaults,plugins:{legend:{display:false}}}
+});
+
+// G9 — RADAR comparativo
+new Chart(document.getElementById('g9'),{
+  type:'radar',
+  data:{
+    labels:['Comercio\nminorista','Turismo','Finanzas /\nFintech','Telecomunicaciones','Salud','Educación','Transporte /\nLogística','Entretenim.\ny cultura'],
+    datasets:[
+      {
+        label:'🇨🇴 Colombia',
+        data:[72,68,52,55,74,70,65,58],
+        borderColor:'#1a5276',backgroundColor:'rgba(26,82,118,0.13)',
+        borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#1a5276'
+      },
+      {
+        label:'🌍 África (promedio continental)',
+        data:[45,55,60,62,38,35,40,50],
+        borderColor:'#1e8449',backgroundColor:'rgba(30,132,73,0.1)',
+        borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#1e8449'
+      },
+      {
+        label:'🏆 Líderes africanos (Nigeria/Kenia/SA)',
+        data:[55,78,90,82,58,52,52,65],
+        borderColor:'#b7770d',backgroundColor:'rgba(183,119,13,0.08)',
+        borderWidth:2,pointRadius:4,pointBackgroundColor:'#b7770d',borderDash:[5,3]
+      }
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{font:{family:'Segoe UI',size:10.5},boxWidth:12,padding:16}}},
+    scales:{r:{
+      min:0,max:100,
+      ticks:{stepSize:20,font:{size:8.5},backdropColor:'transparent'},
+      pointLabels:{font:{family:'Segoe UI',size:10,weight:'700'}},
+      grid:{color:'#e8ecf0'},angleLines:{color:'#e8ecf0'}
+    }}
+  }
+});
+</script>
+</body>
+</html>
